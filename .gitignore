@@ -1,0 +1,21 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Uploaded media files (Oracle External LOB local mount)
+uploads/
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+
+# Local tooling hooks
+.github/modernize/

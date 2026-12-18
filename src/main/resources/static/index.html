@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube — Spring Boot + Oracle</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button id="menuToggleBtn" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21 6H3V5h18v1zm0 5H3v1h18v-1zm0 6H3v1h18v-1z"/></svg>
+            </button>
+            <a href="#" id="logoLink" class="logo">
+                <svg class="yt-play-svg" viewBox="0 0 28 20" width="29" height="20">
+                    <rect width="28" height="20" rx="5" fill="#FF0033"/>
+                    <polygon points="11,5.5 11,14.5 19,10" fill="#FFFFFF"/>
+                </svg>
+                <span class="logo-text">YouTube</span>
+                <sup class="logo-region">KH</sup>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <form id="searchForm" class="search-bar">
+                <input id="searchInput" type="text" placeholder="Search" autocomplete="off">
+                <button type="submit" class="search-btn" title="Search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="10.5" cy="10.5" r="6.5"/>
+                        <path d="M15.5 15.5L21 21" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+            <button id="voiceSearchBtn" class="icon-btn mic-btn" title="Search with your voice" aria-label="Voice search">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="nav-right">
+            <button id="uploadOpenBtn" class="create-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span>Create</span>
+            </button>
+            <button id="notifBtn" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span class="notif-badge">9+</span>
+            </button>
+            <button id="themeToggleBtn" class="icon-btn" title="Switch theme" aria-label="Switch theme">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <div id="authArea"></div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <nav class="sidebar-nav">
+                <button class="side-item active" data-view="home">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4v-9.5z"/></svg>
+                    <span>Home</span>
+                </button>
+                <button class="side-item" data-view="popular">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14.65v-5.3L15 12l-5 2.65z" fill="currentColor"/><rect x="5" y="3" width="14" height="18" rx="4"/></svg>
+                    <span>Shorts</span>
+                </button>
+
+                <div class="side-section-header">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.87 3.13-7 7-7s7 3.13 7 7"/></svg>
+                    <span>You</span>
+                    <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+                </div>
+
+                <button class="side-item sub-item" data-view="history">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+                    <span>History</span>
+                </button>
+                <button class="side-item sub-item" data-view="liked">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    <span>Playlists</span>
+                </button>
+                <button class="side-item sub-item" data-view="watchlater">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    <span>Watch later</span>
+                </button>
+
+                <hr class="side-divider">
+
+                <button class="side-item" data-view="subscriptions">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M6 4h12M10 11l5 2.5-5 2.5v-5z"/></svg>
+                    <span>Subscriptions</span>
+                </button>
+
+                <div id="sidebarSubsList" class="sidebar-subs-list"></div>
+
+                <hr class="side-divider">
+
+                <button class="side-item" data-category-jump="Music">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <span>Music</span>
+                </button>
+                <button class="side-item" data-category-jump="Gaming">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg>
+                    <span>Gaming</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>Terms</span>
+                <span>Privacy</span>
+                <span>Oracle DB</span>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main id="mainContent" class="main-content">
+            <!-- Category Pills -->
+            <div id="categoryBarWrap" class="category-bar-wrap">
+                <div id="categoryBar" class="category-bar"></div>
+                <button id="catScrollRight" class="cat-scroll-btn" aria-label="Scroll categories">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+            </div>
+
+            <!-- Feed View -->
+            <section id="feedView">
+                <div id="feedHeader" class="feed-header hidden"></div>
+                <div id="videoGrid" class="video-grid"></div>
+            </section>
+
+            <!-- Watch View -->
+            <section id="watchView" class="watch-view hidden"></section>
+
+            <!-- Channel View -->
+            <section id="channelView" class="channel-view hidden"></section>
+        </main>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close="authModal"></div>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="authModalTitle">Sign In</h2>
+                <button class="icon-btn" data-close="authModal">✕</button>
+            </div>
+            <div class="tabs">
+                <button id="tabLogin" class="tab active">Sign In</button>
+                <button id="tabRegister" class="tab">Create Account</button>
+            </div>
+            <form id="loginForm" class="form">
+                <label>Username or Email
+                    <input name="usernameOrEmail" required placeholder="demo">
+                </label>
+                <label>Password
+                    <input name="password" type="password" required placeholder="••••••••">
+                </label>
+                <div id="loginError" class="form-error hidden"></div>
+                <button type="submit" class="btn btn-primary full-width">Sign In</button>
+                <button type="button" id="fillDemoBtn" class="btn btn-ghost full-width">Use Demo Account (demo / password123)</button>
+            </form>
+            <form id="registerForm" class="form hidden">
+                <label>Username
+                    <input name="username" required minlength="3" maxlength="50" placeholder="johndoe">
+                </label>
+                <label>Display Name
+                    <input name="displayName" maxlength="100" placeholder="John Doe">
+                </label>
+                <label>Email
+                    <input name="email" type="email" required placeholder="john@example.com">
+                </label>
+                <label>Password
+                    <input name="password" type="password" required minlength="6" placeholder="At least 6 characters">
+                </label>
+                <div id="registerError" class="form-error hidden"></div>
+                <button type="submit" class="btn btn-primary full-width">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close="uploadModal"></div>
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h2>Upload Video</h2>
+                <button class="icon-btn" data-close="uploadModal">✕</button>
+            </div>
+            <form id="uploadForm" class="form">
+                <label>Title *
+                    <input name="title" required maxlength="200" placeholder="Enter a catchy video title">
+                </label>
+                <label>Description
+                    <textarea name="description" rows="3" placeholder="Tell viewers about your video..."></textarea>
+                </label>
+                <label>Category
+                    <select name="category">
+                        <option value="Programming">Programming</option>
+                        <option value="Music">Music</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Podcasts">Podcasts</option>
+                        <option value="Science">Science</option>
+                        <option value="Live">Live</option>
+                        <option value="General">General</option>
+                    </select>
+                </label>
+                <input name="durationSeconds" type="hidden" value="0">
+                <label>Video File (.mp4, .webm, .mov)
+                    <input id="videoFileInput" name="videoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime">
+                </label>
+                <label>Or External Video URL (YouTube link or direct .mp4/.webm URL)
+                    <input name="externalVideoUrl" type="text" placeholder="Paste YouTube or .mp4 URL — duration is detected automatically">
+                </label>
+                <div id="uploadDurationStatus" class="hidden" style="font-size:0.84rem;color:#3ea6ff;font-weight:600"></div>
+                <label>Thumbnail Image (optional)
+                    <input name="thumbnailFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                </label>
+                <div id="uploadError" class="form-error hidden"></div>
+                <button id="uploadSubmitBtn" type="submit" class="btn btn-primary full-width">Publish Video</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Video Modal -->
+    <div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close="editModal"></div>
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <h2>Edit Video</h2>
+                <button class="icon-btn" data-close="editModal">✕</button>
+            </div>
+            <form id="editForm" class="form">
+                <input name="videoId" type="hidden">
+                <label>Title *
+                    <input name="title" required maxlength="200">
+                </label>
+                <label>Description
+                    <textarea name="description" rows="4"></textarea>
+                </label>
+                <label>Category
+                    <select name="category">
+                        <option value="Programming">Programming</option>
+                        <option value="Music">Music</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Podcasts">Podcasts</option>
+                        <option value="Science">Science</option>
+                        <option value="Live">Live</option>
+                        <option value="General">General</option>
+                    </select>
+                </label>
+                <input name="durationSeconds" type="hidden" value="0">
+                <label id="editUrlWrap">External Video URL
+                    <input name="externalVideoUrl" type="text" placeholder="https://www.youtube.com/watch?v=... or .mp4 URL">
+                </label>
+                <div id="editError" class="form-error hidden"></div>
+                <button id="editSubmitBtn" type="submit" class="btn btn-primary full-width">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customize Channel Modal -->
+    <div id="customizeChannelModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close="customizeChannelModal"></div>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Customize channel</h2>
+                <button class="icon-btn" data-close="customizeChannelModal">✕</button>
+            </div>
+            <form id="customizeChannelForm" class="form">
+                <label>Channel name *
+                    <input name="displayName" required maxlength="100">
+                </label>
+                <label>Description
+                    <textarea name="description" rows="4" maxlength="1000" placeholder="Tell viewers about your channel..."></textarea>
+                </label>
+                <div id="customizeChannelError" class="form-error hidden"></div>
+                <button type="submit" class="btn btn-primary full-width">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Three-Dot Card Context Menu -->
+    <div id="cardContextMenu" class="context-menu hidden" role="menu"></div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
